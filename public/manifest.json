@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Workday Autofill Assistant",
+  "version": "0.1.0",
+  "description": "User-approved autofill assistant for Workday job applications.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://*.myworkdayjobs.com/*", "https://*.workdayjobs.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Workday Autofill",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://*.myworkdayjobs.com/*", "https://*.workdayjobs.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
